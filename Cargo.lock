@@ -19,7 +19,7 @@ dependencies = [
 [[package]]
 name = "bit"
 version = "0.3.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 dependencies = [
  "traits",
 ]
@@ -107,7 +107,7 @@ version = "0.1.0"
 [[package]]
 name = "foldable_deque"
 version = "0.4.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 dependencies = [
  "traits",
 ]
@@ -115,7 +115,7 @@ dependencies = [
 [[package]]
 name = "foldable_queue"
 version = "0.4.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 dependencies = [
  "traits",
 ]
@@ -305,7 +305,7 @@ dependencies = [
 [[package]]
 name = "op_add"
 version = "0.3.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 dependencies = [
  "traits",
 ]
@@ -313,47 +313,47 @@ dependencies = [
 [[package]]
 name = "op_affine"
 version = "0.3.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 dependencies = [
  "traits",
 ]
 
 [[package]]
 name = "op_bitand"
-version = "0.2.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+version = "0.2.1"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 dependencies = [
  "traits",
 ]
 
 [[package]]
 name = "op_bitor"
-version = "0.2.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+version = "0.2.1"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 dependencies = [
  "traits",
 ]
 
 [[package]]
 name = "op_bitxor"
-version = "0.2.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+version = "0.2.1"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 dependencies = [
  "traits",
 ]
 
 [[package]]
 name = "op_max"
-version = "0.3.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+version = "0.3.1"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 dependencies = [
  "traits",
 ]
 
 [[package]]
 name = "op_min"
-version = "0.3.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+version = "0.3.1"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 dependencies = [
  "traits",
 ]
@@ -423,7 +423,7 @@ dependencies = [
  "rustc-hash",
  "scc",
  "search",
- "segtree 0.4.0",
+ "segtree 0.4.1",
  "segtree_dual",
  "segtree_lazy",
  "ska_sort",
@@ -595,8 +595,8 @@ dependencies = [
 
 [[package]]
 name = "segtree"
-version = "0.4.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+version = "0.4.1"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 dependencies = [
  "traits",
 ]
@@ -604,7 +604,7 @@ dependencies = [
 [[package]]
 name = "segtree_dual"
 version = "0.4.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 dependencies = [
  "traits",
 ]
@@ -612,7 +612,7 @@ dependencies = [
 [[package]]
 name = "segtree_lazy"
 version = "0.3.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 dependencies = [
  "traits",
 ]
@@ -635,7 +635,7 @@ dependencies = [
 [[package]]
 name = "sparse_table"
 version = "0.2.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 dependencies = [
  "traits",
 ]
@@ -696,7 +696,7 @@ dependencies = [
 [[package]]
 name = "traits"
 version = "0.3.0"
-source = "git+https://github.com/qdot3/segtree#73e84d68a096ca25ba94d7d01010e100547fa935"
+source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb1cdf382"
 
 [[package]]
 name = "tree_dp"
