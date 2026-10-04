@@ -8,7 +8,7 @@ pub struct ConvexHull {
 impl ConvexHull {
     /// Computes the convex hull of `points`.
     ///
-    /// The endpoints of `upper` and `lower` may overlap.
+    /// The endpoints of `upper` and `lower` will overlap.
     ///
     /// # Time complexity
     ///

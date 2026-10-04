@@ -63,6 +63,7 @@ tree_dp = { workspace = true }
 csr2.workspace = true
 lca2.workspace = true
 lowlink.workspace = true
+scc2.workspace = true
 search.workspace = true
 
 # disjoint_sparse_table = { workspace = true }

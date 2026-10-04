@@ -422,6 +422,7 @@ dependencies = [
  "rolling_hash",
  "rustc-hash",
  "scc",
+ "scc2",
  "search",
  "segtree 0.4.1",
  "segtree_dual",
