@@ -1,88 +1,58 @@
-/// 文字列`S`中の回文をすべて求める。
-///
-/// 返り値を`len`とすると、
-///
-/// - `len[2i]`は`S[i]`を中心とする奇数長の回文の直径の最大値
-/// - `len[2i+1]`は`S[i..i+2]`を中心とする偶数長の回文の直径の最大値
-///
-/// にそれぞれ対応している。
-///
-/// # Time Complexity
-///
-/// *Θ*(*N*)
-pub fn manacher<T: Eq>(str: &[T]) -> Vec<usize> {
-    // str は [s[0], #, s[1], ..., #] と解釈される
-    let mut radius = Vec::with_capacity(str.len() * 2);
-    radius.push(1);
-
-    // 開区間 (l, r) が回文（1-based indexing）
-    let mut l = 1;
-    let mut r = 2;
-    for i in 2..str.len() * 2 {
-        // 計算済みの半径を再利用する。未調査の区間があればカットする。
-        // c+r >= i より、アンダーフローしない
-        let mut ri = (r - i).min(radius[l + (r - i) - 1]);
-
-        // 未調査の区間まで回文を延長する。
-        // i ± ri が偶数のときは区切り文字なので一致し、奇数のときは文字を比較する。
-        let max_ri = (2 * str.len() - i + 1).min(i);
-        ri = (ri..max_ri)
-            // 偶数番目をスキップ。
-            .skip(!(i ^ ri) & 1)
-            .step_by(2)
-            // i + ri は奇数より、アンダーフローも左右反転もない
-            .find(|ri| str[(i - ri) / 2] != str[(i + ri - 1) / 2])
-            // `$ + str + ~` と同じ
-            .unwrap_or(max_ri);
-
-        radius.push(ri);
-        if i + ri > r {
-            (l, r) = (i - ri, i + ri)
-        }
-    }
-
-    // 先頭に区切り文字`#`を追加すると、長さ 2r-1 の回文のうち区切り文字は r 個ある。
-    // 区切り文字を除いた回文の長さは、r-1 である。
-    for i in 0..radius.len() {
-        if radius[i] != i + 1 {
-            radius[i] -= 1
-        }
-    }
-
-    radius
+pub struct Palindrome {
+    diameter: Vec<usize>,
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use rand::{self, Rng};
-
-    /// *Θ*(*N*^2)
-    fn brute_force<T: Eq>(str: &[T]) -> Vec<usize> {
-        let mut res = Vec::with_capacity(str.len() * 2);
-        for i in 0..str.len() {
-            let odd_r = (0..=i)
-                .take_while(|r| str.get(i - r) == str.get(i + r))
-                .count();
-            res.push(odd_r * 2 - 1);
-
-            let even_r = (0..=i)
-                .take_while(|r| str.get(i - r) == str.get(i + r + 1))
-                .count();
-            res.push(even_r * 2);
+impl Palindrome {
+    /// 回文について、中心ごとの最大直径を求める
+    ///
+    /// O(N)
+    pub fn new<T: Eq>(text: &[T]) -> Self {
+        // text.len() が usize::MAX になるとバグる
+        if std::mem::size_of::<T>() == 0 {
+            return Self {
+                diameter: Vec::from_iter((0..text.len()).map(|i| i.min(text.len() - i - 1))),
+            };
         }
-        res.pop();
+        if text.is_empty() {
+            return Self {
+                diameter: Vec::new(),
+            };
+        }
 
-        res
+        let mut radius = Vec::with_capacity(text.len() * 2);
+        radius.push(1);
+
+        // 仮想的にダミー文字を追加する。開区間 [l, r) が回分
+        let mut l = 0;
+        let mut r = 1;
+        for c in 1..text.len() * 2 {
+            // 半径の最小値 +1
+            let mut rc = (r - c).max(1);
+            rc = rc.min(radius[l + rc - 1] + 1);
+
+            // 半径の最大値 +1
+            while matches!(
+               (text.get(c.wrapping_sub(rc) / 2), text.get((c + rc - 1) / 2)),
+               (Some(a), Some(b)) if a == b
+            ) {
+                rc += 1;
+            }
+            // 両端ダミー文字を追加する
+            rc += rc & c & 1;
+            radius.push(rc - 1);
+
+            if c + rc > r {
+                (l, r) = (c - (rc - 1), c + rc)
+            }
+        }
+
+        Self { diameter: radius }
     }
 
-    #[test]
-    fn random() {
-        let mut rng = rand::rng();
-        for n in 400..600 {
-            let s: Vec<u8> = (0..n).map(|_| rng.random_range(0..4)).collect();
-
-            assert_eq!(manacher(&s), brute_force(&s))
-        }
+    /// 左から`i`番目の中心位置の回文の直径を得る
+    ///
+    /// O(1)
+    pub fn diameter(&self, i: usize) -> Option<usize> {
+        self.diameter.get(i + 1).copied()
     }
 }
