@@ -8,11 +8,11 @@ pub struct SCC {
 impl SCC {
     #[must_use]
     pub fn new<W>(csr: &CSR<W, Directed>) -> Self {
-        const INF: usize = !0;
+        const UNVISITED: usize = usize::MAX;
+        const REMOVED: usize = usize::MAX - 1;
 
         let mut stack = Vec::with_capacity(csr.num_nodes());
-        let mut ord_low = vec![(INF, INF); csr.num_nodes()];
-        let mut removed = BitSet::new(csr.num_nodes());
+        let mut ord_low = vec![(UNVISITED, UNVISITED); csr.num_nodes()];
 
         let mut scc = Vec::with_capacity(csr.num_nodes());
         let mut partition = Vec::with_capacity(csr.num_nodes());
@@ -20,7 +20,7 @@ impl SCC {
         let mut order = 0;
         let mut cursor = csr.num_nodes();
         for i in 0..csr.num_nodes() {
-            if ord_low[i].0 != INF {
+            if ord_low[i].0 != UNVISITED {
                 continue;
             }
 
@@ -33,29 +33,31 @@ impl SCC {
                 if let Some(OutEdge { target: c, .. }) = csr.nth_edge(v, nth) {
                     stack.push((v, p, nth + 1));
 
-                    if ord_low[c].0 == INF {
+                    if ord_low[c].0 == UNVISITED {
+                        // 前進辺
                         ord_low[c] = (order, order);
                         order += 1;
                         scc.push(c);
 
                         stack.push((c, v, 0));
-                    } else if removed.is_false(c) {
+                    } else if ord_low[c].0 != REMOVED {
+                        // 後退辺でループ検知
                         ord_low[v].1 = ord_low[v].1.min(ord_low[c].0)
+                    } else {
+                        // 横断辺で結ばれた SCC 間に順序はない
                     }
                 } else {
+                    // 帰りがけに親の low を最小値更新する。
                     ord_low[p].1 = ord_low[p].1.min(ord_low[v].1);
 
-                    if removed.is_false(v) && {
-                        let (ord, low) = ord_low[v];
-                        ord == low
-                    } {
+                    if ord_low[v].0 == ord_low[v].1 {
                         // `v` is the representative node of the scc
 
                         partition.push(cursor);
                         while let Some(u) = scc.pop() {
-                            cursor -= 1;
-                            removed.set(u);
+                            ord_low[u].0 = REMOVED;
 
+                            cursor -= 1;
                             let i = cursor - scc.len();
                             scc.spare_capacity_mut()[i].write(u);
 
@@ -87,29 +89,5 @@ impl SCC {
             .windows(2)
             .rev()
             .map(|w| &self.scc[w[1]..w[0]])
-    }
-}
-
-struct BitSet {
-    block: Vec<usize>,
-}
-
-impl BitSet {
-    const B: usize = usize::BITS as usize;
-
-    fn new(n: usize) -> Self {
-        Self {
-            block: vec![0; n.div_ceil(Self::B)],
-        }
-    }
-
-    fn is_false(&self, i: usize) -> bool {
-        let (b, i) = (i / Self::B, i % Self::B);
-        (self.block[b] >> i) & 1 == 0
-    }
-
-    fn set(&mut self, i: usize) {
-        let (b, i) = (i / Self::B, i % Self::B);
-        self.block[b] |= 1 << i
     }
 }
