@@ -54,4 +54,4 @@ macro_rules! uint_impl {
         }
     )*}
 }
-uint_impl! { u64 u128 }
+uint_impl! { u32 u64 u128 usize }
