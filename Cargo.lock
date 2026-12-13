@@ -429,6 +429,7 @@ dependencies = [
  "segtree_lazy",
  "ska_sort",
  "sparse_table 0.2.0",
+ "stern_brocot",
  "suffix_array",
  "thiserror",
  "traits",
@@ -640,6 +641,10 @@ source = "git+https://github.com/qdot3/segtree#1658029f07f4ad51f0fd2cd549a9decfb
 dependencies = [
  "traits",
 ]
+
+[[package]]
+name = "stern_brocot"
+version = "0.1.0"
 
 [[package]]
 name = "suffix_array"

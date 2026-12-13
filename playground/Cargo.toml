@@ -86,6 +86,7 @@ ops = { workspace = true }
 mint = { workspace = true }
 min_prime_factor = { workspace = true }
 crt = { workspace = true }
+stern_brocot = { path = "../math/stern_brocot" }
 
 rolling_hash = { workspace = true }
 z_algorithm = { workspace = true }

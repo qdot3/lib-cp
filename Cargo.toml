@@ -51,6 +51,7 @@ members = [
     "graph2/lca2",
     "math/crt",
     "graph2/lowlink",
+    "math/stern_brocot",
 ]
 
 [workspace.package]
